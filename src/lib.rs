@@ -109,8 +109,15 @@
 use core::{
   marker::PhantomData,
   num::NonZeroUsize,
-  ptr::{read_volatile, write_volatile},
 };
+
+#[cfg(not(feature = "faux"))]
+use core::ptr::{read_volatile, write_volatile};
+
+#[cfg(feature = "faux")]
+mod faux;
+#[cfg(feature = "faux")]
+use faux::{read_volatile, write_volatile};
 
 mod voladdress_;
 pub use voladdress_::*;

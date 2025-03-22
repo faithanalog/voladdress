@@ -7,3 +7,5 @@ authors = ["Lokathor <zefria@gmail.com>", "Thomas Winwood <twwinwood@gmail.com>"
 edition = "2021"
 license = "Zlib OR Apache-2.0 OR MIT"
 
+[features]
+faux = []
